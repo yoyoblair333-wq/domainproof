@@ -30,6 +30,16 @@ for PROOF_DAYS; and ANYONE may call recheck(domain, address) at any time. If
 the line is gone, the proof is REVOKED on the spot. The owner can also
 revoke(domain) their own proof.
 
+Admission cannot be squatted. Asking for a challenge is open to everyone and
+takes no slot: a pending, failed, expired or revoked claim is only that
+wallet's own record and never limits anyone else. The only bounded list is the
+domain's VERIFIED addresses (MAX_VERIFIED_PER_DOMAIN), and a wallet enters it
+only by passing verify(), i.e. by publishing a line on the site. An entry
+leaves that list the moment its proof is revoked, fails a recheck, is replaced
+by a new challenge, or is found expired when the list is next touched. So
+wallets that do not control the site can never stop its real operator from
+obtaining and verifying a challenge.
+
 For consuming contracts (views):
     is_verified(domain, address) -> bool     (VERIFIED and not expired)
     get_proof(domain, address)   -> full record
@@ -52,7 +62,7 @@ PROOF_TAG = "genlayer-domain-proof v1"
 CHALLENGE_HOURS = 72            # a challenge must be verified within 3 days
 PROOF_DAYS = 90                 # a verification is valid for 90 days
 MAX_FILE_BYTES = 8_192          # a proof file is a few lines; anything bigger is refused
-MAX_ADDRESSES_PER_DOMAIN = 16
+MAX_VERIFIED_PER_DOMAIN = 16    # cap on VERIFIED addresses only; unverified claims take no slot
 UA = {"User-Agent": "Mozilla/5.0 (compatible; GenLayer-DomainProof/1; +https://genlayer.com)"}
 
 # Outcome codes: the ONLY thing validators compare.
@@ -188,7 +198,7 @@ def fetch_outcome(domain: str, expected_line: str) -> str:
 
 class DomainProof(gl.Contract):
     proofs: TreeMap[str, Proof]              # "<domain>|<address hex lower>" -> proof
-    domain_addresses: TreeMap[str, str]      # domain -> comma-separated address hex list
+    domain_addresses: TreeMap[str, str]      # domain -> comma-separated hex list of VERIFIED addresses only
     challenges_issued: u256
 
     def __init__(self):
@@ -205,6 +215,27 @@ class DomainProof(gl.Contract):
     def _addresses(self, domain: str) -> list:
         raw = self.domain_addresses.get(domain, "")
         return [a for a in raw.split(",") if a]
+
+    def _live(self, p: Proof, now: datetime) -> bool:
+        return p.status == STATUS_VERIFIED and p.valid_until != "" and now <= parse_iso(p.valid_until)
+
+    def _set_addresses(self, domain: str, addrs: list) -> None:
+        self.domain_addresses[domain] = ",".join(addrs)
+
+    def _live_addresses(self, domain: str, now: datetime) -> list:
+        """The domain's verified list with every entry that is no longer a live proof dropped."""
+        out = []
+        for a in self._addresses(domain):
+            key = self._key(domain, a)
+            if key in self.proofs and self._live(self.proofs[key], now):
+                out.append(a)
+        return out
+
+    def _drop(self, domain: str, address_hex: str) -> None:
+        a = address_hex.lower()
+        addrs = self._addresses(domain)
+        if a in addrs:
+            self._set_addresses(domain, [x for x in addrs if x != a])
 
     def _to_dict(self, p: Proof, now: datetime) -> dict:
         live = p.status == STATUS_VERIFIED and p.valid_until != "" and now <= parse_iso(p.valid_until)
@@ -248,9 +279,7 @@ class DomainProof(gl.Contract):
         me = gl.message.sender_address
         key = self._key(d, me.as_hex)
         now = self._now()
-        addrs = self._addresses(d)
-        if me.as_hex.lower() not in addrs and len(addrs) >= MAX_ADDRESSES_PER_DOMAIN:
-            _fail(f"domain already has {MAX_ADDRESSES_PER_DOMAIN} claimants")
+        # No admission limit here: a challenge is only the caller's own record and takes no slot.
         seq = int(self.challenges_issued) + 1
         self.challenges_issued = u256(seq)
         nonce = make_nonce(d, me.as_hex, iso(now), seq)
@@ -261,11 +290,11 @@ class DomainProof(gl.Contract):
             p.challenged_at = iso(now)
             p.verified_at = ""
             p.valid_until = ""
+            self._drop(d, me.as_hex)             # a re-challenge gives up any verified slot
         else:
             self.proofs[key] = Proof(domain=d, address=me, nonce=nonce, status=STATUS_PENDING,
                                      challenged_at=iso(now), verified_at="", valid_until="",
                                      last_checked_at="", last_outcome="", checks=u32(0))
-            self.domain_addresses[d] = ",".join(addrs + [me.as_hex.lower()])
         return self._to_dict(self.proofs[key], now)
 
     @gl.public.write
@@ -286,6 +315,12 @@ class DomainProof(gl.Contract):
             p.status = STATUS_FAILED
             p.last_checked_at = iso(now)
             return self._to_dict(p, now)
+        # The verified list is pruned of anything no longer live before the cap is applied,
+        # so only addresses that currently hold a live proof of this site can fill it.
+        live = self._live_addresses(d, now)
+        mine = me.as_hex.lower()
+        if mine not in live and len(live) >= MAX_VERIFIED_PER_DOMAIN:
+            _fail(f"domain already has {MAX_VERIFIED_PER_DOMAIN} verified addresses; one must be revoked first")
         outcome = self._check(p)
         p.checks = u32(int(p.checks) + 1)
         p.last_checked_at = iso(now)
@@ -294,6 +329,9 @@ class DomainProof(gl.Contract):
             p.status = STATUS_VERIFIED
             p.verified_at = iso(now)
             p.valid_until = iso(now + timedelta(days=PROOF_DAYS))
+            if mine not in live:
+                live.append(mine)
+        self._set_addresses(d, live)
         return self._to_dict(p, now)
 
     @gl.public.write
@@ -318,6 +356,7 @@ class DomainProof(gl.Contract):
         else:
             p.status = STATUS_REVOKED
             p.valid_until = ""
+            self._drop(d, p.address.as_hex)
         return self._to_dict(p, now)
 
     @gl.public.write
@@ -332,6 +371,7 @@ class DomainProof(gl.Contract):
         p.status = STATUS_REVOKED
         p.valid_until = ""
         p.last_checked_at = iso(now)
+        self._drop(d, p.address.as_hex)
         return self._to_dict(p, now)
 
     # ---------------------------------------------------------------- views
@@ -358,16 +398,11 @@ class DomainProof(gl.Contract):
     def verified_addresses(self, domain: str) -> list:
         d = canonical_domain(domain)
         now = self._now()
-        out = []
-        for a in self._addresses(d):
-            p = self.proofs[self._key(d, a)]
-            if p.status == STATUS_VERIFIED and p.valid_until != "" and now <= parse_iso(p.valid_until):
-                out.append(p.address.as_hex)
-        return out
+        return [self.proofs[self._key(d, a)].address.as_hex for a in self._live_addresses(d, now)]
 
     @gl.public.view
     def get_config(self) -> dict:
         return {"proof_path": PROOF_PATH, "proof_tag": PROOF_TAG, "challenge_hours": CHALLENGE_HOURS,
                 "proof_days": PROOF_DAYS, "max_file_bytes": MAX_FILE_BYTES,
-                "max_addresses_per_domain": MAX_ADDRESSES_PER_DOMAIN, "outcomes": list(OUTCOMES),
+                "max_verified_per_domain": MAX_VERIFIED_PER_DOMAIN, "outcomes": list(OUTCOMES),
                 "challenges_issued": int(self.challenges_issued)}

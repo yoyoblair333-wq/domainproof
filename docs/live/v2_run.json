@@ -1,0 +1,847 @@
+{
+ "network": "studionet",
+ "domain": "yoyoblair333-wq.github.io",
+ "steps": [
+  {
+   "name": "deploy_domain_proof",
+   "role": "operator",
+   "from": "0x3BC22C2B1926e6CA7e1C491116564D5c647Ee0e1",
+   "tx": "0x9dd8a150a08ec11d43d58d5f5eb33c812c1ff26763ab97b7a125ca23903d1f31",
+   "at": "2026-12-03T21:57:31Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "address": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7"
+  },
+  {
+   "name": "squatter_01_request_challenge",
+   "role": "squatter_01",
+   "from": "0x67a350e530CD5030F2e6A4145Ef1968835694A43",
+   "tx": "0x517b618ae2559e4bbcda873ca1afd1b7798d493614ad54136eedb32411f417b0",
+   "at": "2026-12-03T21:57:44Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_02_request_challenge",
+   "role": "squatter_02",
+   "from": "0x87FA182bb16e2D73ca7F28eB9975d9A1fa264CE7",
+   "tx": "0x537477de9aa2d9857bd7fdd11571dd15cc4e57ab2788c0c17e1e691b9a2739e1",
+   "at": "2026-12-03T21:57:56Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_03_request_challenge",
+   "role": "squatter_03",
+   "from": "0x6CE5A43c862c80e1081DC41fbed8Afdb9d7BE03a",
+   "tx": "0xde2e077a8a07322ff53f783333af37154823d4131ae34e33d2c436af3c67b4e2",
+   "at": "2026-12-03T21:58:09Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_04_request_challenge",
+   "role": "squatter_04",
+   "from": "0x88330A99D98c660C114DBeaC3cE57Af58B21Ba67",
+   "tx": "0xb438dfd45eef504ede9be6deacf3cf8339ca0c6d7f55c90c05ec4fe740b2779d",
+   "at": "2026-12-03T21:58:20Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_05_request_challenge",
+   "role": "squatter_05",
+   "from": "0x4f7c8c0622fB5f998aB9ce24d42416233431F9c7",
+   "tx": "0x42391b4f1ff66bcd8ece43d046cb056f637d8e1fc8dde2e16ec895833f0ddee8",
+   "at": "2026-12-03T21:58:32Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_06_request_challenge",
+   "role": "squatter_06",
+   "from": "0xF53637c72C448793f9986E149C93c154F45f952C",
+   "tx": "0xe624824e7a5d80cea272c105d58ae040212511318b02a32b6387ae179d4be865",
+   "at": "2026-12-03T21:58:45Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_07_request_challenge",
+   "role": "squatter_07",
+   "from": "0xfE748918866Fb6D760698E7569A382fDd16D1C86",
+   "tx": "0xebef716730c88634126d69780cf1bc23f9d751dd5ee528f408c58e7a0c9617e0",
+   "at": "2026-12-03T21:58:58Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_08_request_challenge",
+   "role": "squatter_08",
+   "from": "0x56d3410FfA10210c59A3a25aE6E70BcA4656EAd9",
+   "tx": "0x9a911fca6be19577e65cb7c4d5b85943245dd091c93e581d05039716a0afa4bc",
+   "at": "2026-12-03T21:59:14Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_09_request_challenge",
+   "role": "squatter_09",
+   "from": "0xEDDcaC883DfbF18ED2C25094a392573CC7fb8052",
+   "tx": "0x2957719aca4cba133b5988e4bc46e74bc8446cb7a3f652c21136a6406c90a754",
+   "at": "2026-12-03T21:59:25Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_10_request_challenge",
+   "role": "squatter_10",
+   "from": "0x9b1AaD7a7e6DBA991Cee9Bc2b8B55A241e1bd771",
+   "tx": "0xe3d56dd0f2d0d634dacd149a8c9dcf48903db96639780f05861cf715ee580532",
+   "at": "2026-12-03T21:59:37Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_11_request_challenge",
+   "role": "squatter_11",
+   "from": "0x8a08107b22e1E1C4853D1708cF92c0e1A5B70fe8",
+   "tx": "0x9781d7c946519021d8af7b8225938aa54425b2fe1f0e20275dbca8d710176b41",
+   "at": "2026-12-03T21:59:47Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_12_request_challenge",
+   "role": "squatter_12",
+   "from": "0xd8c4cf3b7aB8F33BA74d1F77dF9429CE8CCCdC81",
+   "tx": "0x93efc5f517efaeb2cd7e5421ea9d4eea23b26db0f8abb5c2296c96ae1acf2b46",
+   "at": "2026-12-03T21:59:57Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_13_request_challenge",
+   "role": "squatter_13",
+   "from": "0xa0765c07d5eFB4c499d6B8e00789FB41E03674d1",
+   "tx": "0x3a73b8783d7b242b6f12da02d1ae3ceffcb146062e67d3731b7806c5da3d7133",
+   "at": "2026-12-03T22:00:08Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_14_request_challenge",
+   "role": "squatter_14",
+   "from": "0x1B49033d72a41E87dDD351d2dC6B54ceC61c7C1B",
+   "tx": "0x838370359af362c0ed138873828ef2d3f88d5552ab7bec54f68e8ec11cb7d011",
+   "at": "2026-12-03T22:00:19Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_15_request_challenge",
+   "role": "squatter_15",
+   "from": "0x57FBAD2f44e49a08C161252414a2dD458eb50AB5",
+   "tx": "0xd8121069e304826960e8bf630481518b57d7d2e6c5343fa7a8b7385d26620f91",
+   "at": "2026-12-03T22:00:34Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_16_request_challenge",
+   "role": "squatter_16",
+   "from": "0x360816dfc072106035302601F3977dcBF2911fC6",
+   "tx": "0xfa3eaffde466f4ba63fe95be56503d32d57575d2daf9d372ab1029db0d304798",
+   "at": "2026-12-03T22:00:47Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "operator_request_challenge_after_16_unverified",
+   "role": "operator",
+   "from": "0x3BC22C2B1926e6CA7e1C491116564D5c647Ee0e1",
+   "tx": "0x74b3a26dfa8b6506b1123c779ec58e0eda887e9af5b0d80ec5204ec55d6dafbb",
+   "at": "2026-12-03T22:01:01Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "operator_verify",
+   "role": "operator",
+   "from": "0x3BC22C2B1926e6CA7e1C491116564D5c647Ee0e1",
+   "tx": "0xf436db4251ad2b29c95700b4b7b176e75b7cdc70b93419448c43b54ebc8de52d",
+   "at": "2026-12-03T22:02:37Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "verify",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_01_verify_line_missing",
+   "role": "squatter_01",
+   "from": "0x67a350e530CD5030F2e6A4145Ef1968835694A43",
+   "tx": "0x4c5574750afe0686db8338f6db1c21b142b2b3727e862a4472f01369b139f731",
+   "at": "2026-12-03T22:02:54Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "verify",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_02_verify_line_missing",
+   "role": "squatter_02",
+   "from": "0x87FA182bb16e2D73ca7F28eB9975d9A1fa264CE7",
+   "tx": "0x03d258eead945dc12bf7e0aa15c69442e708003c5ebecee246fb017cd250989d",
+   "at": "2026-12-03T22:03:10Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "verify",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_01_revoke",
+   "role": "squatter_01",
+   "from": "0x67a350e530CD5030F2e6A4145Ef1968835694A43",
+   "tx": "0xcae9a9e0df14de8a0197541064216d319c3eb948aaf828076fcbf47aacca07b2",
+   "at": "2026-12-03T22:03:32Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "revoke",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_02_revoke",
+   "role": "squatter_02",
+   "from": "0x87FA182bb16e2D73ca7F28eB9975d9A1fa264CE7",
+   "tx": "0x1f7b5ecaf43ab88cbb4f68fb706b32afc8bff47bb89f3fe91913213de2c4842b",
+   "at": "2026-12-03T22:03:44Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "revoke",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_03_revoke",
+   "role": "squatter_03",
+   "from": "0x6CE5A43c862c80e1081DC41fbed8Afdb9d7BE03a",
+   "tx": "0x1cb3fc702d5c403b941e6f65561859b0ea3deba2d5304cd3393a7e988e6f63e6",
+   "at": "2026-12-03T22:03:59Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "revoke",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_04_revoke",
+   "role": "squatter_04",
+   "from": "0x88330A99D98c660C114DBeaC3cE57Af58B21Ba67",
+   "tx": "0xa6bb680e90f5cc9b5eb11acf43d216e3d2f75908f39601aaac5bb71c882b8efa",
+   "at": "2026-12-03T22:04:15Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "revoke",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_05_revoke",
+   "role": "squatter_05",
+   "from": "0x4f7c8c0622fB5f998aB9ce24d42416233431F9c7",
+   "tx": "0x776c2d5f559595e48edb7f448d569208a91bdc154d1ab0735042feee2fa59823",
+   "at": "2026-12-03T22:04:28Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "revoke",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_06_revoke",
+   "role": "squatter_06",
+   "from": "0xF53637c72C448793f9986E149C93c154F45f952C",
+   "tx": "0x55f2e0634a1503c8905f9b3c960c725a10c79e0cd6f930351b334746d00f7d98",
+   "at": "2026-12-03T22:04:45Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "revoke",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_07_revoke",
+   "role": "squatter_07",
+   "from": "0xfE748918866Fb6D760698E7569A382fDd16D1C86",
+   "tx": "0x3bf8e4bebd9a5f40e9b907c8b9452de25a8dfa46018c2e23214742c6a65a4aa0",
+   "at": "2026-12-03T22:04:57Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "revoke",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_08_revoke",
+   "role": "squatter_08",
+   "from": "0x56d3410FfA10210c59A3a25aE6E70BcA4656EAd9",
+   "tx": "0xf055b64e2ae14af6dbc0671f04aed39b8231aa773f332b406ed8fee943ec4761",
+   "at": "2026-12-03T22:05:09Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "revoke",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_09_revoke",
+   "role": "squatter_09",
+   "from": "0xEDDcaC883DfbF18ED2C25094a392573CC7fb8052",
+   "tx": "0xc03fb65a09f7b13ccc729c8642c77bce16187327bd1bf92778e641a9d0393519",
+   "at": "2026-12-03T22:05:20Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "revoke",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_10_revoke",
+   "role": "squatter_10",
+   "from": "0x9b1AaD7a7e6DBA991Cee9Bc2b8B55A241e1bd771",
+   "tx": "0xbd392e0eaeabe78c9c29d58bcf4ebadd989a9063f92223504dcc45e8d8ef91c0",
+   "at": "2026-12-03T22:05:33Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "revoke",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_11_revoke",
+   "role": "squatter_11",
+   "from": "0x8a08107b22e1E1C4853D1708cF92c0e1A5B70fe8",
+   "tx": "0xabd406f4db3ff40d3fc1d97891e966276462f416d9f849d44eea71b057640d0f",
+   "at": "2026-12-03T22:05:44Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "revoke",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_12_revoke",
+   "role": "squatter_12",
+   "from": "0xd8c4cf3b7aB8F33BA74d1F77dF9429CE8CCCdC81",
+   "tx": "0xc289e05d22af1ab997b5c06a85dede7bad1d77383b4f94c26d49c934c5e461b7",
+   "at": "2026-12-03T22:05:55Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "revoke",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_13_revoke",
+   "role": "squatter_13",
+   "from": "0xa0765c07d5eFB4c499d6B8e00789FB41E03674d1",
+   "tx": "0x146036d76e1705b12d993f5b2efd2961efd5edb1dad5c0c1401df28f1a12ea57",
+   "at": "2026-12-03T22:06:06Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "revoke",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_14_revoke",
+   "role": "squatter_14",
+   "from": "0x1B49033d72a41E87dDD351d2dC6B54ceC61c7C1B",
+   "tx": "0xc9e5583c83a9c80aaa1873d0b561d403274ad0f617d6ab92a4ba5cb70121af76",
+   "at": "2026-12-03T22:06:16Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "revoke",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_15_revoke",
+   "role": "squatter_15",
+   "from": "0x57FBAD2f44e49a08C161252414a2dD458eb50AB5",
+   "tx": "0x4b594a896bfd47b150e9012776add7d69459c246cff20db7a0ab4fb6eaa5eb72",
+   "at": "2026-12-03T22:06:26Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "revoke",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "squatter_16_revoke",
+   "role": "squatter_16",
+   "from": "0x360816dfc072106035302601F3977dcBF2911fC6",
+   "tx": "0x47c48da9164557239a62d60744e4f5d613f5b53e6bf9d4d921116bef5c102406",
+   "at": "2026-12-03T22:06:36Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "revoke",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "operator2_request_challenge_after_revokes",
+   "role": "operator2",
+   "from": "0x8CA65898290B282602825126e4f28Deac63A7A1A",
+   "tx": "0xd9008ce7270dcc848982c297dc1d56af9dfd01aecb61b713fc55c3f7de117f3d",
+   "at": "2026-12-03T22:06:47Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "request_challenge",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  },
+  {
+   "name": "operator2_verify",
+   "role": "operator2",
+   "from": "0x8CA65898290B282602825126e4f28Deac63A7A1A",
+   "tx": "0x8b95178c48489868035a501a3c475a3a76da8c5d76cc2e617c2343bbb4dc091c",
+   "at": "2026-12-03T22:09:19Z",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "ok": true,
+   "contract": "0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7",
+   "method": "verify",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "name": "config",
+   "at": "2026-12-03T21:57:32Z",
+   "method": "get_config",
+   "args": [],
+   "value": {
+    "challenge_hours": 72,
+    "challenges_issued": 0,
+    "max_file_bytes": 8192,
+    "max_verified_per_domain": 16,
+    "outcomes": [
+     "OK",
+     "FILE_NOT_FOUND",
+     "FILE_NOT_TEXT",
+     "FILE_TOO_BIG",
+     "LINE_MISSING"
+    ],
+    "proof_days": 90,
+    "proof_path": "/.well-known/genlayer-proof.txt",
+    "proof_tag": "genlayer-domain-proof v1"
+   }
+  },
+  {
+   "name": "config_after_16_unverified_claims",
+   "at": "2026-12-03T22:00:48Z",
+   "method": "get_config",
+   "args": [],
+   "value": {
+    "challenge_hours": 72,
+    "challenges_issued": 16,
+    "max_file_bytes": 8192,
+    "max_verified_per_domain": 16,
+    "outcomes": [
+     "OK",
+     "FILE_NOT_FOUND",
+     "FILE_NOT_TEXT",
+     "FILE_TOO_BIG",
+     "LINE_MISSING"
+    ],
+    "proof_days": 90,
+    "proof_path": "/.well-known/genlayer-proof.txt",
+    "proof_tag": "genlayer-domain-proof v1"
+   }
+  },
+  {
+   "name": "operator_proof_pending",
+   "at": "2026-12-03T22:01:01Z",
+   "method": "get_proof",
+   "args": [
+    "yoyoblair333-wq.github.io",
+    "0x3BC22C2B1926e6CA7e1C491116564D5c647Ee0e1"
+   ],
+   "value": {
+    "address": "0x3BC22C2B1926e6CA7e1C491116564D5c647Ee0e1",
+    "challenge_line": "genlayer-domain-proof v1 domain=yoyoblair333-wq.github.io address=0x3bc22c2b1926e6ca7e1c491116564d5c647ee0e1 nonce=dac2136a6fc416e79b42e790",
+    "challenged_at": "2026-12-03T22:00:50Z",
+    "checks": 0,
+    "domain": "yoyoblair333-wq.github.io",
+    "last_checked_at": "",
+    "last_outcome": "",
+    "proof_url": "https://yoyoblair333-wq.github.io/.well-known/genlayer-proof.txt",
+    "status": "PENDING",
+    "valid_until": "",
+    "verified_at": "",
+    "verified_now": false
+   }
+  },
+  {
+   "name": "operator_proof_verified",
+   "at": "2026-12-03T22:02:38Z",
+   "method": "get_proof",
+   "args": [
+    "yoyoblair333-wq.github.io",
+    "0x3BC22C2B1926e6CA7e1C491116564D5c647Ee0e1"
+   ],
+   "value": {
+    "address": "0x3BC22C2B1926e6CA7e1C491116564D5c647Ee0e1",
+    "challenge_line": "genlayer-domain-proof v1 domain=yoyoblair333-wq.github.io address=0x3bc22c2b1926e6ca7e1c491116564d5c647ee0e1 nonce=dac2136a6fc416e79b42e790",
+    "challenged_at": "2026-12-03T22:00:50Z",
+    "checks": 1,
+    "domain": "yoyoblair333-wq.github.io",
+    "last_checked_at": "2026-12-03T22:02:27Z",
+    "last_outcome": "OK",
+    "proof_url": "https://yoyoblair333-wq.github.io/.well-known/genlayer-proof.txt",
+    "status": "VERIFIED",
+    "valid_until": "2027-03-03T22:02:27Z",
+    "verified_at": "2026-12-03T22:02:27Z",
+    "verified_now": true
+   }
+  },
+  {
+   "name": "operator_is_verified",
+   "at": "2026-12-03T22:02:38Z",
+   "method": "is_verified",
+   "args": [
+    "yoyoblair333-wq.github.io",
+    "0x3BC22C2B1926e6CA7e1C491116564D5c647Ee0e1"
+   ],
+   "value": true
+  },
+  {
+   "name": "squatter_01_proof_after_verify",
+   "at": "2026-12-03T22:02:55Z",
+   "method": "get_proof",
+   "args": [
+    "yoyoblair333-wq.github.io",
+    "0x67a350e530CD5030F2e6A4145Ef1968835694A43"
+   ],
+   "value": {
+    "address": "0x67a350e530CD5030F2e6A4145Ef1968835694A43",
+    "challenge_line": "genlayer-domain-proof v1 domain=yoyoblair333-wq.github.io address=0x67a350e530cd5030f2e6a4145ef1968835694a43 nonce=16d2c639a3d455ba584a48f5",
+    "challenged_at": "2026-12-03T21:57:35Z",
+    "checks": 1,
+    "domain": "yoyoblair333-wq.github.io",
+    "last_checked_at": "2026-12-03T22:02:43Z",
+    "last_outcome": "LINE_MISSING",
+    "proof_url": "https://yoyoblair333-wq.github.io/.well-known/genlayer-proof.txt",
+    "status": "PENDING",
+    "valid_until": "",
+    "verified_at": "",
+    "verified_now": false
+   }
+  },
+  {
+   "name": "squatter_02_proof_after_verify",
+   "at": "2026-12-03T22:03:11Z",
+   "method": "get_proof",
+   "args": [
+    "yoyoblair333-wq.github.io",
+    "0x87FA182bb16e2D73ca7F28eB9975d9A1fa264CE7"
+   ],
+   "value": {
+    "address": "0x87FA182bb16e2D73ca7F28eB9975d9A1fa264CE7",
+    "challenge_line": "genlayer-domain-proof v1 domain=yoyoblair333-wq.github.io address=0x87fa182bb16e2d73ca7f28eb9975d9a1fa264ce7 nonce=7e7642214ae274f5a0ff166e",
+    "challenged_at": "2026-12-03T21:57:47Z",
+    "checks": 1,
+    "domain": "yoyoblair333-wq.github.io",
+    "last_checked_at": "2026-12-03T22:03:01Z",
+    "last_outcome": "LINE_MISSING",
+    "proof_url": "https://yoyoblair333-wq.github.io/.well-known/genlayer-proof.txt",
+    "status": "PENDING",
+    "valid_until": "",
+    "verified_at": "",
+    "verified_now": false
+   }
+  },
+  {
+   "name": "verified_addresses_with_squatters_pending",
+   "at": "2026-12-03T22:03:12Z",
+   "method": "verified_addresses",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ],
+   "value": [
+    "0x3BC22C2B1926e6CA7e1C491116564D5c647Ee0e1"
+   ]
+  },
+  {
+   "name": "operator2_proof_pending",
+   "at": "2026-12-03T22:06:48Z",
+   "method": "get_proof",
+   "args": [
+    "yoyoblair333-wq.github.io",
+    "0x8CA65898290B282602825126e4f28Deac63A7A1A"
+   ],
+   "value": {
+    "address": "0x8CA65898290B282602825126e4f28Deac63A7A1A",
+    "challenge_line": "genlayer-domain-proof v1 domain=yoyoblair333-wq.github.io address=0x8ca65898290b282602825126e4f28deac63a7a1a nonce=71dbf3598b088361022722b5",
+    "challenged_at": "2026-12-03T22:06:40Z",
+    "checks": 0,
+    "domain": "yoyoblair333-wq.github.io",
+    "last_checked_at": "",
+    "last_outcome": "",
+    "proof_url": "https://yoyoblair333-wq.github.io/.well-known/genlayer-proof.txt",
+    "status": "PENDING",
+    "valid_until": "",
+    "verified_at": "",
+    "verified_now": false
+   }
+  },
+  {
+   "name": "operator2_proof_verified",
+   "at": "2026-12-03T22:09:20Z",
+   "method": "get_proof",
+   "args": [
+    "yoyoblair333-wq.github.io",
+    "0x8CA65898290B282602825126e4f28Deac63A7A1A"
+   ],
+   "value": {
+    "address": "0x8CA65898290B282602825126e4f28Deac63A7A1A",
+    "challenge_line": "genlayer-domain-proof v1 domain=yoyoblair333-wq.github.io address=0x8ca65898290b282602825126e4f28deac63a7a1a nonce=71dbf3598b088361022722b5",
+    "challenged_at": "2026-12-03T22:06:40Z",
+    "checks": 1,
+    "domain": "yoyoblair333-wq.github.io",
+    "last_checked_at": "2026-12-03T22:09:11Z",
+    "last_outcome": "OK",
+    "proof_url": "https://yoyoblair333-wq.github.io/.well-known/genlayer-proof.txt",
+    "status": "VERIFIED",
+    "valid_until": "2027-03-03T22:09:11Z",
+    "verified_at": "2026-12-03T22:09:11Z",
+    "verified_now": true
+   }
+  },
+  {
+   "name": "verified_addresses_final",
+   "at": "2026-12-03T22:09:21Z",
+   "method": "verified_addresses",
+   "args": [
+    "yoyoblair333-wq.github.io"
+   ],
+   "value": [
+    "0x3BC22C2B1926e6CA7e1C491116564D5c647Ee0e1",
+    "0x8CA65898290B282602825126e4f28Deac63A7A1A"
+   ]
+  },
+  {
+   "name": "config_final",
+   "at": "2026-12-03T22:09:22Z",
+   "method": "get_config",
+   "args": [],
+   "value": {
+    "challenge_hours": 72,
+    "challenges_issued": 18,
+    "max_file_bytes": 8192,
+    "max_verified_per_domain": 16,
+    "outcomes": [
+     "OK",
+     "FILE_NOT_FOUND",
+     "FILE_NOT_TEXT",
+     "FILE_TOO_BIG",
+     "LINE_MISSING"
+    ],
+    "proof_days": 90,
+    "proof_path": "/.well-known/genlayer-proof.txt",
+    "proof_tag": "genlayer-domain-proof v1"
+   }
+  }
+ ],
+ "roles": {
+  "operator": "0x3BC22C2B1926e6CA7e1C491116564D5c647Ee0e1",
+  "squatter_01": "0x67a350e530CD5030F2e6A4145Ef1968835694A43",
+  "squatter_02": "0x87FA182bb16e2D73ca7F28eB9975d9A1fa264CE7",
+  "squatter_03": "0x6CE5A43c862c80e1081DC41fbed8Afdb9d7BE03a",
+  "squatter_04": "0x88330A99D98c660C114DBeaC3cE57Af58B21Ba67",
+  "squatter_05": "0x4f7c8c0622fB5f998aB9ce24d42416233431F9c7",
+  "squatter_06": "0xF53637c72C448793f9986E149C93c154F45f952C",
+  "squatter_07": "0xfE748918866Fb6D760698E7569A382fDd16D1C86",
+  "squatter_08": "0x56d3410FfA10210c59A3a25aE6E70BcA4656EAd9",
+  "squatter_09": "0xEDDcaC883DfbF18ED2C25094a392573CC7fb8052",
+  "squatter_10": "0x9b1AaD7a7e6DBA991Cee9Bc2b8B55A241e1bd771",
+  "squatter_11": "0x8a08107b22e1E1C4853D1708cF92c0e1A5B70fe8",
+  "squatter_12": "0xd8c4cf3b7aB8F33BA74d1F77dF9429CE8CCCdC81",
+  "squatter_13": "0xa0765c07d5eFB4c499d6B8e00789FB41E03674d1",
+  "squatter_14": "0x1B49033d72a41E87dDD351d2dC6B54ceC61c7C1B",
+  "squatter_15": "0x57FBAD2f44e49a08C161252414a2dD458eb50AB5",
+  "squatter_16": "0x360816dfc072106035302601F3977dcBF2911fC6",
+  "operator2": "0x8CA65898290B282602825126e4f28Deac63A7A1A"
+ },
+ "finished_at": "2026-12-03T22:09:22Z"
+}

@@ -54,6 +54,8 @@ No model is asked anything. Each validator fetches `https://<domain>/.well-known
 
 ## Live on studionet
 
+**Corrected December 3, 2026 after steward review (admission could be squatted).** In the first version a domain accepted 16 claimants in total, counting unverified ones, and neither expiry nor `revoke` freed a place, so 16 wallets that did not control a site could lock its real operator out for good. Now `request_challenge` has no limit and takes no slot. Only VERIFIED addresses are counted (16 per domain), a wallet is counted only once `verify` returns `OK`, and it stops being counted when its proof is revoked, fails a recheck, is re-challenged or expires. Corrected deployment: [`0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7`](https://explorer-studio.genlayer.com/address/0xafDCB5c3042bf9ff74a193bA2f4FEC730cBf04f7). On chain, 16 wallets that could not publish asked for challenges, the operator then obtained and verified one, the 16 revoked, and a second operator wallet obtained and verified another: [docs/LIVE_EVIDENCE_V2.md](docs/LIVE_EVIDENCE_V2.md) (37 transactions). 8 new direct-mode tests in `TestAdmissionCannotBeSquatted`, 50 in total. The deployment described in the next paragraph is the original version.
+
 Deployed and exercised end to end against a real site, `yoyoblair333-wq.github.io` ([its proof file](https://yoyoblair333-wq.github.io/.well-known/genlayer-proof.txt)). 10 transactions, all finalized with majority agreement:
 
 | Step | Outcome read back from the chain |

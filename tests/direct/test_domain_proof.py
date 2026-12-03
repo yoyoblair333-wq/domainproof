@@ -174,6 +174,124 @@ class TestLifecycle:
         assert len(dp.verified_addresses(DOMAIN)) == 2
 
 
+def wallet(i: int) -> bytes:
+    return bytes([0xA0]) + i.to_bytes(19, "big")
+
+
+def reserve(vm, body):
+    """Replace whatever the site currently serves."""
+    vm.clear_mocks()
+    serve(vm, body)
+
+
+class TestAdmissionCannotBeSquatted:
+    """Steward request, Dec 2026: unverified claims must never exhaust admission."""
+
+    def squat(self, dp, vm, n, start=1):
+        for i in range(start, start + n):
+            vm.sender = wallet(i)
+            assert dp.request_challenge(DOMAIN)["status"] == "PENDING"
+
+    def test_owner_verifies_after_16_unverified_claims(self, dp, direct_vm, direct_alice):
+        self.squat(dp, direct_vm, 16)
+        direct_vm.sender = direct_alice
+        line = challenge(dp)["challenge_line"]            # old code: "domain already has 16 claimants"
+        reserve(direct_vm, line + "\n")
+        assert dp.verify(DOMAIN)["status"] == "VERIFIED"
+        assert dp.is_verified(DOMAIN, direct_alice) is True
+        assert dp.verified_addresses(DOMAIN) == [dp.get_proof(DOMAIN, direct_alice)["address"]]
+
+    def test_far_more_than_16_unverified_claims_still_do_not_block(self, dp, direct_vm, direct_alice):
+        self.squat(dp, direct_vm, 60)
+        direct_vm.sender = direct_alice
+        reserve(direct_vm, challenge(dp)["challenge_line"])
+        assert dp.verify(DOMAIN)["status"] == "VERIFIED"
+
+    def test_owner_verifies_after_the_unverified_claims_expire(self, dp, direct_vm, direct_alice):
+        self.squat(dp, direct_vm, 16)
+        set_tx_time(direct_vm, "2026-11-27T12:00:00Z")    # 96 h later: all 16 challenges are past 72 h
+        direct_vm.sender = wallet(1)
+        assert dp.verify(DOMAIN)["status"] == "FAILED"     # an expired squatter claim just fails
+        direct_vm.sender = direct_alice
+        reserve(direct_vm, challenge(dp)["challenge_line"])
+        assert dp.verify(DOMAIN)["status"] == "VERIFIED"
+
+    def test_owner_verifies_after_the_unverified_claims_are_revoked(self, dp, direct_vm, direct_alice):
+        self.squat(dp, direct_vm, 16)
+        for i in range(1, 17):
+            direct_vm.sender = wallet(i)
+            assert dp.revoke(DOMAIN)["status"] == "REVOKED"
+        direct_vm.sender = direct_alice
+        reserve(direct_vm, challenge(dp)["challenge_line"])
+        assert dp.verify(DOMAIN)["status"] == "VERIFIED"
+        # and a second wave of squatters after the owner is verified changes nothing
+        self.squat(dp, direct_vm, 16, start=100)
+        assert dp.is_verified(DOMAIN, direct_alice) is True
+        assert len(dp.verified_addresses(DOMAIN)) == 1
+
+    def test_squatters_who_cannot_publish_never_enter_the_verified_list(self, dp, direct_vm):
+        self.squat(dp, direct_vm, 16)
+        reserve(direct_vm, "nothing of theirs is published here\n")
+        for i in range(1, 17):
+            direct_vm.sender = wallet(i)
+            assert dp.verify(DOMAIN)["last_outcome"] == "LINE_MISSING"
+        assert dp.verified_addresses(DOMAIN) == []
+
+    def test_cap_applies_to_verified_addresses_only_and_frees_on_revoke_and_expiry(self, dp, direct_vm, direct_alice):
+        lines = []
+        for i in range(1, 17):                              # 16 wallets that really do control the site
+            direct_vm.sender = wallet(i)
+            lines.append(dp.request_challenge(DOMAIN)["challenge_line"])
+        reserve(direct_vm, "\n".join(lines) + "\n")
+        for i in range(1, 17):
+            direct_vm.sender = wallet(i)
+            assert dp.verify(DOMAIN)["status"] == "VERIFIED"
+        assert len(dp.verified_addresses(DOMAIN)) == 16
+        direct_vm.sender = direct_alice
+        mine = challenge(dp)["challenge_line"]              # a 17th challenge is still issued
+        reserve(direct_vm, "\n".join(lines + [mine]) + "\n")
+        with direct_vm.expect_revert("16 verified addresses"):
+            dp.verify(DOMAIN)
+        direct_vm.sender = wallet(1)
+        dp.revoke(DOMAIN)                                   # one verified address withdraws
+        direct_vm.sender = direct_alice
+        assert dp.verify(DOMAIN)["status"] == "VERIFIED"    # the slot is free at once
+        assert len(dp.verified_addresses(DOMAIN)) == 16
+
+    def test_expired_verified_proofs_free_their_slots(self, dp, direct_vm, direct_alice):
+        lines = []
+        for i in range(1, 17):
+            direct_vm.sender = wallet(i)
+            lines.append(dp.request_challenge(DOMAIN)["challenge_line"])
+        reserve(direct_vm, "\n".join(lines) + "\n")
+        for i in range(1, 17):
+            direct_vm.sender = wallet(i)
+            dp.verify(DOMAIN)
+        set_tx_time(direct_vm, "2027-02-25T12:00:00Z")      # 94 days later: all 16 proofs have lapsed
+        assert dp.verified_addresses(DOMAIN) == []
+        direct_vm.sender = direct_alice
+        reserve(direct_vm, challenge(dp)["challenge_line"])
+        assert dp.verify(DOMAIN)["status"] == "VERIFIED"
+        assert len(dp.verified_addresses(DOMAIN)) == 1
+
+    def test_failed_recheck_and_rechallenge_free_the_slot(self, dp, direct_vm, direct_alice, direct_bob):
+        line = challenge(dp)["challenge_line"]
+        reserve(direct_vm, line)
+        dp.verify(DOMAIN)
+        assert len(dp.verified_addresses(DOMAIN)) == 1
+        reserve(direct_vm, "gone\n")
+        direct_vm.sender = direct_bob
+        assert dp.recheck(DOMAIN, direct_alice)["status"] == "REVOKED"
+        assert dp.verified_addresses(DOMAIN) == []
+        direct_vm.sender = direct_alice
+        line2 = challenge(dp)["challenge_line"]
+        reserve(direct_vm, line2)
+        dp.verify(DOMAIN)
+        assert len(dp.verified_addresses(DOMAIN)) == 1
+        challenge(dp)                                       # re-challenging gives the slot up
+        assert dp.verified_addresses(DOMAIN) == [] and dp.is_verified(DOMAIN, direct_alice) is False
+
+
 class TestInputs:
     @pytest.mark.parametrize("bad", [
         "https://shop.acme-bakery.com", "shop.acme-bakery.com/path", "shop.acme-bakery.com:8443", "user@acme.com",
